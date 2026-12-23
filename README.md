@@ -18,6 +18,8 @@
 
 > 2026-12-23 外觀：`theme.css` 讓畫面和 A Plus 英語部平台一致，只管外觀；拿掉 `index.html` 裡那一行就回到舊樣子。改 `theme.css` 時也要換 `?v=`。上線要多傳 `theme.css` 和 `logo-white.png`。用假資料測試：`bash ~/aplus-perf-site/tests/fake-site/makeup.sh`。
 
+> 2026-12-23 填寫範例：老師頁和助教頁最上面的黃色「範例」區塊，內容在 `app.js` 的 `SAMPLE_BASE`／`SAMPLE_STEPS`。只畫在畫面上，不寫進資料庫，不佔名額、不進統計。
+
 ## 第二步：部署到 GitHub Pages
 
 跟妳之前的做法一樣：開一個新 repo（例如 `aplus-makeup-tracker`），把 `index.html` 和 `app.js` 兩個檔案上傳上去，設定 GitHub Pages 從該 repo 的根目錄發布即可。（`README.md`、`.rules` 那兩個檔上傳與否都不影響系統運作。）

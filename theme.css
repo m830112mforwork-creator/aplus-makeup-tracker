@@ -150,3 +150,23 @@ table.admin-table tr.toVerify td,table.admin-table tr.done td{background:#fff}
   table.admin-table tr.overdue,table.admin-table tr.noShow{background:#FFF9EA}
   table.admin-table td::before{font-size:13px}
 }
+
+/* 填寫範例（2026-12-23）：黃底虛線＋「範例」標籤，一眼看得出不是真的紀錄 */
+.sample{border:1.5px dashed #E3B94A;background:#FFFBEE}
+.sample>summary{display:flex;align-items:center;gap:10px;min-height:32px;cursor:pointer;list-style:none}
+.sample>summary::-webkit-details-marker{display:none}
+.sample>summary b{flex:1;min-width:0;font-size:15px;line-height:1.5}
+.sp-badge,.sp-mark{flex:none;padding:3px 12px;border-radius:999px;background:#F7CE74;color:#5A3E00;font-size:13px;font-weight:700}
+.sp-open{flex:none;font-size:13px;font-weight:700;color:#6B4A00}
+.sp-open::after{content:"打開看"}.sample[open] .sp-open::after{content:"收起來"}
+.sp-note{margin:12px 0;font-size:14px;color:#6B4A00}
+.sp-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sp-tabs button{min-height:54px;padding:6px 8px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.sp-tabs small{display:block;font-size:12px;font-weight:500;color:var(--ink-soft)}
+.sp-tabs button[aria-pressed="true"]{background:#4A4060;border-color:#4A4060;color:#fff}.sp-tabs button[aria-pressed="true"] small{color:#fff}
+.sp-tips{margin:14px 0;padding-left:20px;font-size:14px;line-height:1.8}
+.sp-card{position:relative;padding-top:14px}
+.sp-card .sp-mark{position:absolute;top:0;left:16px;z-index:1}
+.sp-card .record-card,.sp-card .record-card.pending,.sp-card .record-card.toVerify,.sp-card .record-card.done,.sp-card .record-card.noShow{margin:0;padding-top:24px;border:1.5px dashed #E3B94A}
+.sp-card .rc-actions{display:none}
+@media (max-width:640px){.sp-tabs{grid-template-columns:repeat(2,1fr)}}

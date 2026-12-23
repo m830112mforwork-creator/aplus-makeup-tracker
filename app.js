@@ -1882,7 +1882,7 @@ function toggleOpen(set, key){
 
 // ---------------- 卡片 HTML ----------------
 function recordCardHtml(r, mode){
-  const status = computeStatus(r);
+  const status = r.sampleStatus || computeStatus(r);   // sampleStatus 只有「填寫範例」會用到
   const e = escapeHtml;
   // wide = 這一列佔整張卡片的寬度（給會寫長句的欄位用，不然文字被擠成一欄一直斷行）
   const kv = (label, value, wide) => `<div class="kv${wide ? " wide" : ""}"><b>${label}</b><span>${e(value || "-")}</span></div>`;
@@ -1978,6 +1978,53 @@ function recordCardHtml(r, mode){
     </div>` : ``}
   </div>`;
 }
+
+// ---------------- 填寫範例 ----------------
+// 給英語老師和助教看「填好之後長什麼樣子」。只畫在畫面上，不寫進資料庫：不佔名額、不進統計、不會出現在任何人的清單。
+// 要改範例內容就改這裡；人名一律用「範例○○」，不要放真的學生。
+const SAMPLE_BASE = {
+  id:"sample", kind:"makeup", studentNameCh:"範例小明", studentNameEn:"Sample", grade:"三年級", className:"FAA",
+  homeroomTeacher:"範例英語老師", teachingTeacher:"範例教學老師", absenceDate:"2026-12-14", leaveReason:"病假",
+  coreCourse:"VAA+SAA", book:"APO", unit:"L1Ch1", plannedDuration:"30 分鐘",
+  assignedContent:"1. 帶讀 APO L1Ch1 單字句型，能自己念完一遍（朗誦型）\n2. 補寫 H.H.H. Workbook L1Ch1（書寫型）\n3. 補考 APO L1Ch1 畫底線單字聽寫在 Quiz Book，80 分過關，並完成訂正（補考型）",
+  slotDate:"2026-12-17", slotWeekday:"Thu", slotTime:"4:00-5:00", slotTA:"範例助教",
+};
+const SAMPLE_DONE = {
+  actualDate:"2026-12-17", attendance:"出席", result:"單字句型能自己念完；單字聽寫 90 分（已過關），錯 1 個字已訂正",
+  homeworkStatus:"已補交並批改", taNote:"Workbook L1Ch1 已寫完並批改。th 的發音還不穩，請老師上課多留意", parentNotified:true,
+};
+const SAMPLE_STEPS = [
+  { tab:"英語老師登記", who:"第 1 步", rec:{ ...SAMPLE_BASE, sampleStatus:"pending" },
+    tips:["補課內容一項寫一型，寫清楚哪一本、哪個單元、怎樣算過關", "缺兩堂核心課程（VAA＋SAA），所以預計 30 分鐘", "送出後，按「傳給教學部：申請時段」通知教學部"] },
+  { tab:"助教填成果", who:"第 2 步", rec:{ ...SAMPLE_BASE, ...SAMPLE_DONE, sampleStatus:"toVerify" },
+    tips:["驗收成果寫出分數和有沒有過關，不要只寫「已完成」", "備註寫學生還不熟的地方，讓英語老師接得上", "存好後，按「產生家長通知訊息」傳給家長"] },
+  { tab:"英語老師簽名", who:"第 3 步", rec:{ ...SAMPLE_BASE, ...SAMPLE_DONE, teacherVerified:true, verifiedBy:"範例英語老師", verifiedAt:new Date(2026, 11, 18, 14, 0).getTime(), sampleStatus:"done" },
+    tips:["看過助教寫的成果，沒問題就按「查核並簽名」", "簽名後，這一筆才算完成"] },
+  { tab:"學生沒到", who:"另一種情況", rec:{ ...SAMPLE_BASE, sampleStatus:"noShow",
+      lastNoShow:{ date:"2026-12-17", slot:"", by:"範例助教", note:"已打電話給教學老師，學生發燒提早回家" } },
+    tips:["助教：點名選「未到」，打電話給教學老師，把原因寫下來", "英語老師：按「修改」改期，再按「傳給教學部：異動通知」"] },
+];
+const sampleStep = { teacher:0, ta:1 };   // 老師先看自己要填的，助教先看自己要填的
+function renderSample(role){
+  const box = document.querySelector(`[data-sample="${role}"]`);
+  if(!box) return;
+  const cur = sampleStep[role], s = SAMPLE_STEPS[cur];
+  box.innerHTML = `
+    <p class="sp-note">這是示範，不是真的學生，不會算進紀錄和名額。</p>
+    <div class="sp-tabs" role="group" aria-label="選擇要看的範例">${SAMPLE_STEPS.map((x, i)=>
+      `<button type="button" data-sample-step="${i}" aria-pressed="${i === cur}"><small>${escapeHtml(x.who)}</small>${escapeHtml(x.tab)}</button>`).join("")}</div>
+    <ul class="sp-tips">${s.tips.map(t=>`<li>${escapeHtml(t)}</li>`).join("")}</ul>
+    <div class="sp-card"><span class="sp-mark">範例</span>${recordCardHtml(s.rec, "sample")}</div>`;
+}
+document.addEventListener("click", e=>{
+  const btn = e.target.closest("[data-sample-step]");
+  if(!btn) return;
+  const role = btn.closest("[data-sample]").dataset.sample;
+  sampleStep[role] = Number(btn.dataset.sampleStep);
+  renderSample(role);
+  document.querySelector(`[data-sample="${role}"] [data-sample-step="${sampleStep[role]}"]`)?.focus({ preventScroll:true });
+});
+["teacher", "ta"].forEach(renderSample);
 
 // 點名選「未到」：不算補完課，藏起驗收成果和作業欄，日期改叫點名日期
 function applyAttendUI(form){
