@@ -1041,7 +1041,7 @@ document.getElementById("teacherForm").addEventListener("submit", e=>{
   e.preventDefault();
   const form = e.target;
   withBusy(form.querySelector('[type="submit"]'), async ()=>{
-    if(!state.name){ showToast("請先在右上角選擇你的名字"); return; }
+    if(!state.name){ showToast("請先在「我是」選你的名字"); return; }
     if(!selectedSlot){ showToast("請選擇補課日期與時段"); return; }
     const data = Object.fromEntries(new FormData(form).entries());
     if(data.absenceDate && data.slotDate < data.absenceDate){
@@ -1513,7 +1513,7 @@ function renderTeacherRecords(){
 
   if(!state.name){
     badge.textContent = "";
-    wrap.innerHTML = '<div class="empty">請先在右上角選擇你的名字，才能看到你班上的補課紀錄</div>';
+    wrap.innerHTML = '<div class="empty">請先在「我是」選你的名字，才能看到你班上的補課紀錄</div>';
     return;
   }
 
@@ -1609,7 +1609,7 @@ let taWeekAllTas = false;    // false = 只看指派給自己的；true = 全部
 function renderWeekOverview({ wrap, badge, weekStart, onWeekChange, match, rosterMatch, showTa, onPick }){
   if(!wrap) return;
   if(!state.name){
-    wrap.innerHTML = '<div class="empty">請先在右上角選擇你的名字</div>';
+    wrap.innerHTML = '<div class="empty">請先在「我是」選你的名字</div>';
     if(badge) badge.textContent = "";
     return;
   }
@@ -1760,7 +1760,7 @@ function renderTaLists(){
   const doneBadge = document.getElementById("taDoneCount");
 
   if(!state.name){
-    pendingWrap.innerHTML = '<div class="empty">請先在右上角選擇你的名字</div>';
+    pendingWrap.innerHTML = '<div class="empty">請先在「我是」選你的名字</div>';
     doneWrap.innerHTML = "";
     pendingBadge.textContent = "";
     doneBadge.textContent = "";
@@ -2000,7 +2000,7 @@ function bindRecordActions(container, list){
     card.querySelector(".act-dept-update")?.addEventListener("click", ()=>openDeptUpdateModal(r));
     card.querySelector(".act-parent-msg")?.addEventListener("click", ()=>openParentMessageModal(r));
     card.querySelector(".act-verify")?.addEventListener("click", async ()=>{
-      if(!state.name){ showToast("請先在右上角選擇你的名字才能簽名"); return; }
+      if(!state.name){ showToast("請先在「我是」選你的名字才能簽名"); return; }
       const ok = confirm(
         `確認 ${r.studentNameCh} 的補課紀錄已查核無誤？\n\n` +
         `實際補課：${r.actualDate}${r.attendance ? `（${r.attendance === "出席" ? "準時出席" : r.attendance}）` : ""}\n驗收成果：${r.result || "（未填）"}\n作業狀況：${r.homeworkStatus || "（未填）"}\n\n` +

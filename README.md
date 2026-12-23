@@ -16,6 +16,8 @@
 5. 左側「專案設定」（齒輪圖示）→ 往下滑到「你的應用程式」→ 點選 `</>` 網頁圖示 → 幫應用程式取個名字 → 註冊
 6. 會出現一段 `firebaseConfig = { apiKey: ..., authDomain: ..., ... }`，把這一整包貼給我，或是妳自己打開 `app.js`，找到最上面的 `FIREBASE_CONFIG`，把裡面的值換成妳複製的內容
 
+> 2026-12-23 外觀：`theme.css` 讓畫面和 A Plus 英語部平台一致，只管外觀；拿掉 `index.html` 裡那一行就回到舊樣子。改 `theme.css` 時也要換 `?v=`。上線要多傳 `theme.css` 和 `logo-white.png`。用假資料測試：`bash ~/aplus-perf-site/tests/fake-site/makeup.sh`。
+
 ## 第二步：部署到 GitHub Pages
 
 跟妳之前的做法一樣：開一個新 repo（例如 `aplus-makeup-tracker`），把 `index.html` 和 `app.js` 兩個檔案上傳上去，設定 GitHub Pages 從該 repo 的根目錄發布即可。（`README.md`、`.rules` 那兩個檔上傳與否都不影響系統運作。）
